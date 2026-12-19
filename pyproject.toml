@@ -1,0 +1,41 @@
+[project]
+name = "lacrei-backend"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Your Name",email = "you@example.com"}
+]
+requires-python = ">=3.13"
+dependencies = [
+    "django (>=6.1.4,<7.0.0)",
+    "djangorestframework (>=3.18.3,<4.0.0)",
+    "psycopg (>=3.3.10,<4.0.0)",
+    "django-cors-headers (>=4.9.0,<5.0.0)",
+    "django-filter (>=26.2,<27.0)",
+    "python-dotenv (>=1.2.4,<2.0.0)",
+    "gunicorn (>=27.0.1,<28.0.0)",
+    "drf-spectacular (>=0.28.0,<0.29.0)"
+]
+
+[dependency-groups]
+dev = [
+    "ruff (>=0.17.7,<0.18.0)",
+    "coverage (>=7.18.0,<8.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+package-mode = false
+
+[tool.ruff]
+# Ignore RUF012 for Django class attributes (Meta classes, ViewSets, etc.)
+# These are standard Django patterns and safe in practice
+lint.ignore = [
+    "RUF012",
+]
+target-version = "py313"
+

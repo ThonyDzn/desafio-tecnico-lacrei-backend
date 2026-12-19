@@ -1,0 +1,494 @@
+openapi: 3.0.3
+info:
+  title: Lacrei Saúde API
+  version: 1.0.0
+  description: Backend API for medical appointment management
+paths:
+  /api/v1/consultas/:
+    get:
+      operationId: api_v1_consultas_list
+      description: Returns a paginated list of all medical appointments. Supports
+        filtering by profissional_id query parameter.
+      summary: List all medical appointments
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: Um número de página dentro do conjunto de resultados paginado.
+        schema:
+          type: integer
+      - in: query
+        name: profissional
+        schema:
+          type: string
+          format: uuid
+      tags:
+      - Consultas
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedConsultaList'
+          description: ''
+    post:
+      operationId: api_v1_consultas_create
+      description: Schedules a new medical appointment for a healthcare professional.
+      summary: Create a new medical appointment
+      tags:
+      - Consultas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConsultaRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Consulta'
+          description: ''
+  /api/v1/consultas/{id}/:
+    get:
+      operationId: api_v1_consultas_retrieve
+      description: Returns detailed information about a specific medical appointment.
+      summary: Get a medical appointment by ID
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Consultas
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Consulta'
+          description: ''
+    put:
+      operationId: api_v1_consultas_update
+      description: Updates all fields of an existing medical appointment.
+      summary: Update a medical appointment
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Consultas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConsultaRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Consulta'
+          description: ''
+    patch:
+      operationId: api_v1_consultas_partial_update
+      description: Updates specific fields of an existing medical appointment.
+      summary: Partially update a medical appointment
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Consultas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedConsultaRequest'
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Consulta'
+          description: ''
+    delete:
+      operationId: api_v1_consultas_destroy
+      description: Cancels/deletes a medical appointment.
+      summary: Delete a medical appointment
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Consultas
+      security:
+      - tokenAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/profissionais/:
+    get:
+      operationId: api_v1_profissionais_list
+      description: Returns a paginated list of all registered healthcare professionals.
+      summary: List all healthcare professionals
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: Um número de página dentro do conjunto de resultados paginado.
+        schema:
+          type: integer
+      tags:
+      - Profissionais
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedProfissionalList'
+          description: ''
+    post:
+      operationId: api_v1_profissionais_create
+      description: Registers a new healthcare professional with the provided details.
+      summary: Create a new healthcare professional
+      tags:
+      - Profissionais
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProfissionalRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profissional'
+          description: ''
+  /api/v1/profissionais/{id}/:
+    get:
+      operationId: api_v1_profissionais_retrieve
+      description: Returns detailed information about a specific healthcare professional.
+      summary: Get a healthcare professional by ID
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Profissionais
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profissional'
+          description: ''
+    put:
+      operationId: api_v1_profissionais_update
+      description: Updates all fields of an existing healthcare professional.
+      summary: Update a healthcare professional
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Profissionais
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProfissionalRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profissional'
+          description: ''
+    patch:
+      operationId: api_v1_profissionais_partial_update
+      description: Updates specific fields of an existing healthcare professional.
+      summary: Partially update a healthcare professional
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Profissionais
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProfissionalRequest'
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profissional'
+          description: ''
+    delete:
+      operationId: api_v1_profissionais_destroy
+      description: Deletes a healthcare professional. Fails if the professional has
+        associated appointments.
+      summary: Delete a healthcare professional
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Profissionais
+      security:
+      - tokenAuth: []
+      responses:
+        '204':
+          description: No response body
+components:
+  schemas:
+    Consulta:
+      type: object
+      description: Serializer for Consulta model.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        data:
+          type: string
+          format: date
+          title: Data da Consulta
+        profissional:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Criado em
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Atualizado em
+      required:
+      - created_at
+      - data
+      - id
+      - profissional
+      - updated_at
+    ConsultaRequest:
+      type: object
+      description: Serializer for Consulta model.
+      properties:
+        data:
+          type: string
+          format: date
+          title: Data da Consulta
+        profissional:
+          type: string
+          format: uuid
+      required:
+      - data
+      - profissional
+    PaginatedConsultaList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Consulta'
+    PaginatedProfissionalList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Profissional'
+    PatchedConsultaRequest:
+      type: object
+      description: Serializer for Consulta model.
+      properties:
+        data:
+          type: string
+          format: date
+          title: Data da Consulta
+        profissional:
+          type: string
+          format: uuid
+    PatchedProfissionalRequest:
+      type: object
+      description: Serializer for Profissional model.
+      properties:
+        nome_social:
+          type: string
+          minLength: 1
+          maxLength: 255
+        profissao:
+          type: string
+          minLength: 1
+          title: Profissão
+          maxLength: 255
+        endereco:
+          type: string
+          minLength: 1
+          title: Endereço
+        contato:
+          type: string
+          minLength: 1
+          maxLength: 255
+    Profissional:
+      type: object
+      description: Serializer for Profissional model.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        nome_social:
+          type: string
+          maxLength: 255
+        profissao:
+          type: string
+          title: Profissão
+          maxLength: 255
+        endereco:
+          type: string
+          title: Endereço
+        contato:
+          type: string
+          maxLength: 255
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Criado em
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Atualizado em
+      required:
+      - contato
+      - created_at
+      - endereco
+      - id
+      - nome_social
+      - profissao
+      - updated_at
+    ProfissionalRequest:
+      type: object
+      description: Serializer for Profissional model.
+      properties:
+        nome_social:
+          type: string
+          minLength: 1
+          maxLength: 255
+        profissao:
+          type: string
+          minLength: 1
+          title: Profissão
+          maxLength: 255
+        endereco:
+          type: string
+          minLength: 1
+          title: Endereço
+        contato:
+          type: string
+          minLength: 1
+          maxLength: 255
+      required:
+      - contato
+      - endereco
+      - nome_social
+      - profissao
+  securitySchemes:
+    tokenAuth:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Token-based authentication with required prefix "Token"
+tags:
+- name: Profissionais
+  description: Healthcare professional management
+- name: Consultas
+  description: Medical appointment management
